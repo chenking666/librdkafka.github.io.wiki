@@ -15,6 +15,7 @@
 
 case RD_KAFKA_OP_DR:  
 while ((rkm = TAILQ_FIRST(&rko->rko_u.dr.msgq.rkmq_msgs)))
+
 {
 	TAILQ_REMOVE(&rko->rko_u.dr.msgq.rkmq_msgs,rkm, rkm_link);
 
