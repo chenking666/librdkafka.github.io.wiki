@@ -12,11 +12,14 @@
 ## int rd_kafka_poll_cb (rd_kafka_t *rk, rd_kafka_op_t *rko, int cb_type, void *opaque) { ... } 
 
 /* Delivery report: call application DR callback for each message. */
-case RD_KAFKA_OP_DR:  //RD_KAFKA_OP_DR在rdkafka_op.h中有枚举定义
+//RD_KAFKA_OP_DR在rdkafka_op.h中有枚举定义
+
+case RD_KAFKA_OP_DR:  
 while ((rkm = TAILQ_FIRST(&rko->rko_u.dr.msgq.rkmq_msgs)))
+
 {
-	TAILQ_REMOVE(&rko->rko_u.dr.msgq.rkmq_msgs,
-			rkm, rkm_link);
+       
+	TAILQ_REMOVE(&rko->rko_u.dr.msgq.rkmq_msgs,rkm, rkm_link);
 
 	dcnt++;
 
